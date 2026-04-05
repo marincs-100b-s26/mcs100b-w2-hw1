@@ -1,0 +1,110 @@
+---
+title: "Week 2 Homework 1"
+format: html
+editor: visual
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+library(ottr)
+```
+
+## Exercise 1
+
+Create a data frame called `adelies` consisting of Adelie penguins weighing more than 4 kg.
+
+```{r}
+adelies <- NULL # YOUR CODE HERE
+```
+
+```{r}
+#| label: test-ex1
+. = ottr::check("tests/ex1.R")
+```
+
+## Exercise 2
+
+Using `adelies` from Exercise 1, create a data frame called `adelie_bill_by_island` with the mean and maximum bill lengths of Adelie penguins within each island. Name the summary columns `mean_bill_length_mm` and `max_bill_length_mm`. Both summary columns should contain values (not missing).
+
+```{r}
+adelie_bill_by_island <- NULL # YOUR CODE HERE
+```
+
+```{r}
+#| label: test-ex2
+. = ottr::check("tests/ex2.R")
+```
+
+## Exercise 3
+
+Create a data frame called `penguin_flippers` with the mean flipper length **in centimeters** (not millimeters) for each combination of species and sex. Exclude penguins with unknown sex. Name the summary column `mean_flipper_length_cm`.
+
+```{r}
+penguin_flippers <- NULL # YOUR CODE HERE
+```
+
+```{r}
+#| label: test-ex3
+. = ottr::check("tests/ex3.R")
+```
+
+## Exercise 4
+
+Does the following figure depict a *distribution* or a *relationship*? Create a variable called `fig1` containing either `"distribution"` or `"relationship"`.
+
+```{r}
+#| echo: false
+ggplot(penguins, aes(x = bill_depth_mm)) +
+  geom_histogram(binwidth = 0.5) +
+  theme_classic()
+```
+
+```{r}
+fig1 <- NULL # YOUR CODE HERE
+```
+
+```{r}
+#| label: test-ex4
+. = ottr::check("tests/ex4.R")
+```
+
+## Exercise 5
+
+Does the following figure depict a *distribution* or a *relationship*? Create a variable called `fig2` containing either `"distribution"` or `"relationship"`.
+
+```{r}
+#| echo: false
+ggplot(penguins, aes(x = sex, y = flipper_length_mm)) +
+  geom_boxplot() +
+  theme_classic()
+```
+
+```{r}
+fig2 <- NULL # YOUR CODE HERE
+```
+
+```{r}
+#| label: test-ex5
+. = ottr::check("tests/ex5.R")
+```
+
+## Exercise 6
+
+Add an aesthetic mapping to this figure so that **color** and **shape** both indicate species.
+
+```{r}
+p_mass_flipper <- ggplot(penguins, 
+                         aes(x = body_mass_g, 
+                             y = flipper_length_mm)) +
+  geom_point() +
+  theme_classic()
+p_mass_flipper
+```
+
+```{r}
+#| label: test-ex6
+. = ottr::check("tests/ex6.R")
+```
