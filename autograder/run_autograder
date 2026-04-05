@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+
+mkdir -p /autograder/results
+
+Rscript /autograder/source/grade.R
