@@ -11,7 +11,7 @@ test = list(
         )
         testthat::expect_equal(
           fig2, "relationship",
-          label = "Hint: a boxplot shows how a continuous variable changes across categories"
+          label = "Hint: a scatter plot shows how one continuous variable changes relative to another continuous variable"
         )
       }
     )

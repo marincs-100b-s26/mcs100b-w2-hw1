@@ -45,9 +45,19 @@ test = list(
             .groups = "drop"
           )
         testthat::expect_equal(
-          dplyr::arrange(pf, species, sex),
-          dplyr::arrange(expected, species, sex),
+          pf$mean_flipper_length_cm,
+          expected$mean_flipper_length_cm,
           label = "Values in 'penguin_flippers' do not match expected means"
+        )
+      }
+    ),
+    ottr::TestCase$new(
+      name = "Ex3d: output is ungrouped",
+      code = {
+        pf <- get0("penguin_flippers", envir = .GlobalEnv)
+        testthat::expect_false(
+          dplyr::is_grouped_df(pf),
+          label = "penguin_flippers is grouped - did you set .groups to 'drop'?"
         )
       }
     )

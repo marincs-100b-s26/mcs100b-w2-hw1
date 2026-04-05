@@ -85,8 +85,8 @@ Does the following figure depict a *distribution* or a *relationship*? Create a 
 
 ```{r}
 #| echo: false
-ggplot(penguins, aes(x = sex, y = flipper_length_mm)) +
-  geom_boxplot() +
+ggplot(penguins, aes(x = bill_depth_mm, y = bill_length_mm)) +
+  geom_point() +
   theme_classic()
 ```
 
@@ -118,3 +118,4 @@ p_mass_flipper
 #| label: test-ex6
 . = ottr::check("tests/ex6.R")
 ```
+
